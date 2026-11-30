@@ -46,24 +46,29 @@ p{
     text-align:left;
 }
 
+a {
+    font-size: 20px;
+    font-family: "Signika Negative", sans-serif;
+}
+
 /* unvisited link */
 a:link {
-  color: rgb(190, 46, 108);
+    color: rgb(190, 46, 108);
 }
 
 /* visited link */
 a:visited {
-  color: rgb(136, 47, 85);
+    color: rgb(136, 47, 85);
 }
 
 /* mouse over link */
 a:hover {
-  color: hotpink;
+    color: hotpink;
 }
 
 /* selected link */
 a:active {
-  color: rgb(143, 36, 82);
+    color: rgb(143, 36, 82);
 }
 
 body {
