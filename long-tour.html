@@ -24,17 +24,40 @@
             flex: 1;
         }
 
-        .image-placeholder {
+        .map-box {
+            flex: 1;
             width: 100%;
             max-width: 800px;
-            height: 400px;
-            background-color: #e0e0e0;
-            border: 2px dashed #999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #666;
-            margin: 20px auto;
+            min-width: 0px;
+        }
+
+        .map-box iframe {
+            width: 100%;
+            height: 450px;
+            border: 0;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .map-link {
+            display: inline-block;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 700px) {
+            .content-with-space {
+                flex-direction: column;
+            }
+
+            .map-box iframe {
+                height: 65vh;
+                min-height: 360px;
+            }
+
+            header h1 {
+                font-size: 32px;
+                overflow-wrap: anywhere;
+            }
         }
 
         /* Tagasi lingile veidi rohkem ruumi */
@@ -63,8 +86,19 @@
                         <a href="index.html" class="btn back-link">&larr; Tagasi avalehele</a>
                     </div>
                 </div>
-                <!-- Siia paremale saad lisada tuuri kaardi või pildi, nt <img src="short-tour-map.jpg" alt="..."> -->
-                <div class="image-placeholder">Siia pilt / kaart</div>
+
+                <div class="map-box">
+                    <iframe
+                        src="https://www.google.com/maps/d/u/0/embed?mid=14GNyA41EIzmGtl0e-CddCDiFXO3C3ZQ&ehbc=2E312F&noprof=1"
+                        title="Tartu tänavakunsti pikk tuur"
+                        loading="lazy"
+                        allowfullscreen
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <a class="btn map-link"
+                        href="https://www.google.com/maps/d/viewer?mid=14GNyA41EIzmGtl0e-CddCDiFXO3C3ZQ"
+                        target="_blank" rel="noopener">Ava kaart Google Maps</a>
+                </div>
             </div>
         </section>
     </main>
