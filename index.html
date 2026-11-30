@@ -21,24 +21,36 @@
 
         .text-column {
             flex: 1;
+            min-width: 0;
         }
 
-        .image-placeholder {
+        .tour-image {
             width: 300px;
-            height: 200px;
-            background-color: #e0e0e0;
-            border: 2px dashed #999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #666;
             flex-shrink: 0;
+        }
+
+        .tour-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
         }
 
         /* Stiil lingile, et see sobiks tekstiga hästi kokku */
         .tour-link {
             display: inline-block;
             margin-top: 15px;
+        }
+
+        /* Telefonis avamiseks pildile  */
+        @media (max-width: 700px) {
+            .content-with-space {
+                flex-direction: column;
+            }
+
+            .tour-image {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -93,8 +105,8 @@
                             <a href="long-tour.html" class="btn tour-link">Vaata pikka tuuri</a>
                         </div>
                     </div>
-                    <div class="image-placeholder">Siia pilt (Pikk tuur)</div>
-                </div>
+                    <div class="tour-image">
+                        <img src= "moonid.jpg" alt="viide"></div>
             </div>
         </section>
     </main>
