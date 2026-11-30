@@ -63,3 +63,7 @@ body {
     background-image: url("bg.png");
     background-repeat: repeat;
 }
+
+img {
+    border: 4px solid #FFC0CB;;
+}
