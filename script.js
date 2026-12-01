@@ -1,3 +1,13 @@
+/*
+Graffiti efekt põhineb projektile graffiti-js
+Autor: Danil Speransky
+Allikas: https://github.com/speranskydanil/graffiti-js
+
+Lehtedevahelised nupud teinud Remo Sõmer AI abiga.
+*/
+
+
+
 // Lehtedevahelised nupud
 document.querySelectorAll('button[data-href]').forEach((button) => {
     button.addEventListener('click', () => {
@@ -28,19 +38,19 @@ if (canvas) {
         const tCtx = tile.getContext('2d');
 
         // Vuugisegu taust
-        tCtx.fillStyle = '#3b2621';
+        tCtx.fillStyle = '#4f4745';
         tCtx.fillRect(0, 0, 64, 36);
 
         // Esimene rida telliseid
-        tCtx.fillStyle = '#73372a';
+        tCtx.fillStyle = '#766e6c';
         tCtx.fillRect(2, 2, 28, 14);
-        tCtx.fillStyle = '#683024';
+        tCtx.fillStyle = '#706866';
         tCtx.fillRect(34, 2, 28, 14);
 
         // Teine rida nihkega
-        tCtx.fillStyle = '#6b3226';
+        tCtx.fillStyle = '#696260';
         tCtx.fillRect(18, 20, 28, 14);
-        tCtx.fillStyle = '#783a2c';
+        tCtx.fillStyle = '#6b6360';
         tCtx.fillRect(0, 20, 14, 14);
         tCtx.fillRect(50, 20, 14, 14);
 
