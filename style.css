@@ -64,11 +64,25 @@ body {
     background-repeat: repeat;
 }
 
+/* Piltide border */
 img {
     border: 4px solid #FFC0CB;;
 }
 
+/* js nuppude stiil */
+button {
+    background-color: #1f1f1f; /* nupu taust */
+    color: #069494;              /* teksti värv */
+    border: 4px solid #FFC0CB;
+    border-radius: 8px;
+    padding: 10px 20px;
+}
+
+button:hover {
+    background-color: #353535;
+}
+
+/* äpi juures olev tekst */
 .spray-size {
-    color: #ff69b4; /* hotpink */
-    font-weight: bold;
+    color: hotpink;
 }
