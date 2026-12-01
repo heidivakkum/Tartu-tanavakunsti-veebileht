@@ -3,7 +3,7 @@ Graffiti efekt põhineb projektile graffiti-js
 Autor: Danil Speransky
 Allikas: https://github.com/speranskydanil/graffiti-js
 
-Lehtedevahelised nupud teinud Remo Sõmer AI abiga.
+Lehtedevahelised nupud teinud Remo Sõmer Google Gemini abiga.
 */
 
 // Lehtedevahelised nupud
