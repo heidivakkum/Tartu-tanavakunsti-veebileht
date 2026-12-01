@@ -5,67 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lühike tuur (~6 km) - Tartu Tänavakunsti Teejuht</title>
     <link rel="stylesheet" href="style.css">
-    <style>
-        /* Ainult päise (header) sisu keskele */
-        header {
-            text-align: center;
-        }
-
-        /* Pikemate tekstide ja piltide paigutus */
-        .content-with-space {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 30px;
-            margin-top: 20px;
-        }
-
-        .text-column {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .map-box {
-            flex: 1;
-            width: 100%;
-            max-width: 800px;
-            min-width: 0px;
-        }
-
-        .map-box iframe {
-            width: 100%;
-            height: 450px;
-            border: 0;
-            display: block;
-            border-radius: 8px;
-        }
-
-        .map-link {
-            display: inline-block;
-            margin-top: 12px;
-        }
-
-        @media (max-width: 700px) {
-            .content-with-space {
-                flex-direction: column;
-            }
-
-            .map-box iframe {
-                height: 65vh;
-                min-height: 360px;
-            }
-
-            header h1 {
-                font-size: 32px;
-                overflow-wrap: anywhere;
-            }
-        }
-
-        .back-link {
-            display: inline-block;
-            margin-top: 20px;
-        }
-    </style>
+    <link rel="stylesheet" href="tours.css">
 </head>
 <body>
 
@@ -94,10 +34,11 @@
                         title="Tartu tänavakunsti lühike tuur"
                         loading="lazy"
                         allowfullscreen>
+                        referrerpolicy="no-referrer-when-downgrade">
                     </iframe>
                     <a class="btn map-link"
                         href="https://www.google.com/maps/d/u/0/viewer?mid=1i4ShKXl9tZcohT_UqiP2NcvL6Zp2wIk&ll=58.38046580682401%2C26.721723050000026&z=14"
-                        target="_blank" rel="noopener">Ava kaart Google Mapsis</a>
+                        target="_blank" rel="noopener noreferrer"">Ava kaart Google Mapsis</a>
                 </div>
             </div>
         </section>

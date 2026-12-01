@@ -1,5 +1,5 @@
 /*
-Graffiti efekt põhineb projektile graffiti-js
+Graffiti efekt põhineb projektil graffiti-js
 Autor: Danil Speransky
 Allikas: https://github.com/speranskydanil/graffiti-js
 

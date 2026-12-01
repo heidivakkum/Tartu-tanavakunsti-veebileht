@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Plaster&family=Signika+Negative:wght@300..700&family=Sirin+Stencil&display=swap');
 
-/* Pealkiri */
+
 h1 {
     color: #FFC0CB;
     font-size: 50px;
@@ -8,7 +8,6 @@ h1 {
     text-align: center;
 }
 
-/* Alapealkiri */
 h2 {
     color: #FF8243;
     font-family: "Plaster", system-ui;
@@ -16,7 +15,6 @@ h2 {
     text-align: left;
 }
 
-/* Väiksem pealkiri */
 h3 {
     color: #069494;
     font-family: "Sirin Stencil", sans-serif;
@@ -24,7 +22,6 @@ h3 {
     text-align: left;
 }
 
-/* Lõigud */
 p {
     color: #FCE883;
     font-family: "Signika Negative", sans-serif;
@@ -32,7 +29,12 @@ p {
     text-align: left;
 }
 
-/* Lingid */
+
+/* ---------------------- */
+/* LINKIDE STIILID */
+/* ---------------------- */
+
+/* Kõik lingid */
 a {
     font-size: 20px;
     font-family: "Signika Negative", sans-serif;
@@ -48,17 +50,22 @@ a:visited {
     color: rgb(136, 47, 85);
 }
 
-/* Hiirega peale liikudes */
+/* Hiirega lingi kohale liikudes */
 a:hover {
     color: hotpink;
 }
 
-/* Vajutamise hetkel */
+/* Lingile vajutamise hetkel */
 a:active {
     color: rgb(143, 36, 82);
 }
 
-/* Lehe taust */
+
+/* ---------------------- */
+/* LEHE ÜLDINE KUJUNDUS */
+/* ---------------------- */
+
+/* Lehe taust ja sisu laius */
 body {
     background-image: url("bg.png");
     background-repeat: repeat;
@@ -67,25 +74,191 @@ body {
     padding: 0 30px;
 }
 
-/* Piltide border */
-img {
-    border: 4px solid #FFC0CB;;
+/* Päise sisu joondamine keskele */
+header {
+    text-align: center;
 }
 
-/* js nuppude stiil */
+
+/* ---------------------- */
+/* PILTIDE STIILID */
+/* ---------------------- */
+
+/* Kõigile piltidele roosa raam */
+img {
+    border: 4px solid #FFC0CB;
+}
+
+/* Teksti ja pildi kõrvuti paigutus */
+.content-with-space {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+/* Tekstiveerg võtab ülejäänud ruumi enda alla */
+.text-column {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Tuuri pildi ala */
+.tour-image {
+    width: 300px;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+/* Pilt täidab kogu talle määratud ala */
+.tour-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+}
+
+/* Pildi all olev fotoallkiri */
+.tour-image figcaption {
+    margin-top: 6px;
+    font-family: "Signika Negative", sans-serif;
+    font-size: 14px;
+    color: #FCE883;
+    text-align: left;
+}
+
+/* Fotoallkirjas olevad lingid */
+.tour-image figcaption a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+
+/* ---------------------- */
+/* TUURI NUPUD */
+/* ---------------------- */
+
+/* Tuuri tutvustuse all olev nupp */
+.tour-link {
+    display: inline-block;
+    margin-top: 15px;
+}
+
+
+/* ---------------------- */
+/* ÜLDISED NUPUD */
+/* ---------------------- */
+
+/* Kõigi nuppude välimus */
 button {
-    background-color: #1f1f1f; /* nupu taust */
-    color: #069494;              /* teksti värv */
+    background-color: #1f1f1f;
+    color: #069494;
     border: 4px solid #FFC0CB;
     border-radius: 8px;
     padding: 10px 20px;
 }
 
+/* Nupu välimus hiirega peale liikudes */
 button:hover {
     background-color: #353535;
 }
 
-/* äpi juures olev tekst */
+
+/* ---------------------- */
+/* SPREIVÄRVI ÄPP */
+/* ---------------------- */
+
+/* Kogu äpi ala */
+.spray-section {
+    margin-top: 40px;
+}
+
+/* Juhtnuppude riba lõuendi kohal */
+.spray-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+/* Värvivaliku nuppude rida */
+.color-palette {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Üks värvivaliku ring */
+.color-swatch {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.15s ease;
+}
+
+/* Hetkel valitud värv */
+.color-swatch.active {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 2px #000000;
+}
+
+/* Pintsli suuruse valik */
 .spray-size {
     color: hotpink;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Äpi parempoolsed tegevusnupud */
+.spray-actions {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+}
+
+/* Joonistamise lõuend */
+#spray-canvas {
+    width: 100%;
+    height: 460px;
+    display: block;
+    border-radius: 8px;
+    cursor: crosshair;
+    touch-action: none;
+    background-color: #6b3428;
+    box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.55);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+
+/* ---------------------- */
+/* MOBIILIVAADE */
+/* ---------------------- */
+
+/* Rakendatakse ekraanidel, mille laius on kuni 700 pikslit */
+@media (max-width: 700px) {
+
+    /* Tekst ja pilt lähevad üksteise alla */
+    .content-with-space {
+        flex-direction: column;
+    }
+
+    /* Pilt võtab kogu laiuse */
+    .tour-image {
+        width: 100%;
+    }
+
+    /* Tegevusnupud joondatakse vasakule */
+    .spray-actions {
+        margin-left: 0;
+    }
+
+    /* Lõuendi kõrgus väiksematel seadmetel */
+    #spray-canvas {
+        height: 280px;
+    }
 }

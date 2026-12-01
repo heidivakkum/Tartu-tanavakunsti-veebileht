@@ -1,250 +1,286 @@
 <!DOCTYPE html>
 <html lang="et">
+
 <head>
+    <!-- Lehe tehnilised seadistused -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Lehe pealkiri brauseri sakil -->
     <title>Tartu Tänavakunsti Teejuht</title>
+
+    <!-- Välise CSS-faili ühendamine -->
     <link rel="stylesheet" href="style.css">
-    <style>
-        /* Ainult päise (header) sisu keskele */
-        header {
-            text-align: center;
-        }
-
-        /* Pikemate tekstide ja piltide paigutus */
-        .content-with-space {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 30px;
-        }
-
-        .text-column {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .tour-image {
-            width: 300px;
-            flex-shrink: 0;
-        }
-
-        .tour-image img {
-            width: 100%;
-            height: auto;
-            display: block;
-            border-radius: 8px;
-        }
-
-        /* Stiil nupule, et see sobiks tekstiga hästi kokku */
-        .tour-link {
-            display: inline-block;
-            margin-top: 15px;
-        }
-
-        /* Telefonis avamiseks pildile  */
-        @media (max-width: 700px) {
-            .content-with-space {
-                flex-direction: column;
-            }
-
-            .tour-image {
-                width: 100%;
-            }
-        }
-
-        .tour-image {
-            margin: 0;
-        }
-
-        .tour-image figcaption {
-            margin-top: 6px;
-            font-family: "Signika Negative", sans-serif;
-            font-size: 14px;
-            color: #FCE883;
-            text-align: left;
-        }
-
-        .tour-image figcaption a {
-            color: inherit;
-            text-decoration: underline;
-        }
-
-        /* Spreivärvi aken */
-        .spray-section {
-            margin-top: 40px;
-        }
-
-        .spray-controls {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 12px;
-            margin: 15px 0;
-        }
-
-        .color-palette {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .color-swatch {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            border: 2px solid #ffffff;
-            cursor: pointer;
-            padding: 0;
-            transition: transform 0.15s ease;
-        }
-
-        .color-swatch.active {
-            transform: scale(1.2);
-            box-shadow: 0 0 0 2px #000000;
-        }
-
-        .spray-size {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .spray-actions {
-            display: flex;
-            gap: 10px;
-            margin-left: auto;
-        }
-
-        #spray-canvas {
-            width: 100%;
-            height: 460px;
-            display: block;
-            border-radius: 8px;
-            cursor: crosshair;
-            touch-action: none;
-            background-color: #6b3428;
-            box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.55);
-            border: 2px solid rgba(255, 255, 255, 0.15);
-        }
-
-        @media (max-width: 700px) {
-            .spray-actions {
-                margin-left: 0;
-            }
-
-            #spray-canvas {
-                height: 280px;
-            }
-        }
-    </style>
 </head>
+
 <body>
 
+    <!-- Päis koos lehe pealkirja ja lühitutvustusega -->
     <header>
         <h1>Tartu tänavakunsti teejuht</h1>
         <p>Avasta Eesti tänavakunsti pealinna värvilist maailma teise nurga alt.</p>
     </header>
 
     <main>
-        <section class="intro">
-            <h2>Mis on Tartu tänavakunst?</h2>
-            <div class="content-with-space">
-                <div class="text-column">
-                    <p>Tartu on tuntud kui Eesti tänavakunsti pealinn. Linna seintelt võib leida suuri seinamaalinguid, grafiteid, šabloonpilte ja värvikaid kujutisi. Tänavakunst muudab linnaruumi põnevamaks ning jutustab lugusid kunstnike mõtetest ja Tartu kultuurist.</p>
 
-                    <p>Tartu tänavakunsti arengule on palju kaasa aidanud 2010. aastal alguse saanud tänavakunstifestival Stencibility, mis toob kokku Eesti ja välismaa kunstnikke.</p>
+        <!-- Tartu tänavakunsti tutvustav osa -->
+        <section class="intro">
+
+            <h2>Mis on Tartu tänavakunst?</h2>
+
+            <!-- Tekst ja pilt kõrvuti -->
+            <div class="content-with-space">
+
+                <div class="text-column">
+                    <p>
+                        Tartu on tuntud kui Eesti tänavakunsti pealinn. Linna seintelt võib leida suuri seinamaalinguid,
+                        grafiteid, šabloonpilte ja värvikaid kujutisi. Tänavakunst muudab linnaruumi põnevamaks ning
+                        jutustab lugusid kunstnike mõtetest ja Tartu kultuurist.
+                    </p>
+
+                    <p>
+                        Tartu tänavakunsti arengule on palju kaasa aidanud 2010. aastal alguse saanud
+                        tänavakunstifestival Stencibility, mis toob kokku Eesti ja välismaa kunstnikke.
+                    </p>
                 </div>
+
+                <!-- Tutvustav foto koos allikaga -->
                 <figure class="tour-image">
+
                     <img src="intro.jpg" alt="TYPA maja - Trexus">
+
                     <figcaption>
                         TYPA maja - Trexus<br>
-                        Foto: <a href="https://stencibility.eu/galerii" target="_blank">Mana Kaasik</a>
+                        Foto:
+                        <a href="https://stencibility.eu/galerii"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Mana Kaasik
+                        </a>
                     </figcaption>
+
                 </figure>
+
             </div>
+
         </section>
 
+        <!-- Tänavakunsti tuuride valik -->
         <section class="tours">
-            <h2>Vali oma tuur</h2>
-            
-            <div class="tour-card">
-                <h3>Lühike tuur (~6 km)</h3>
-                <div class="content-with-space">
-                    <div class="text-column">
-                        <p>Mõnus jalutuskäik läbi Tartu kesklinna ja mööda Emajõe kallast. Teekonnal saad avastada Kaarsilla ja Vabadussilla tänavakunstigaleriisid, nautida jõevaateid ning külastada botaanikaaia ümbrust. Marsruut väldib järske tõuse ja kulgeb peamiselt tasastel kõnniteedel.</p> 
 
-                        <p>Ideaalne valik neile, kes soovivad nautida Tartu tänavakunsti rahulikus tempos! <strong>Täielikult ratastooli- ja lapsevankrisõbralik</strong> (tasane maapind, head kõnniteed).</p>
-                        
+            <h2>Vali oma tuur</h2>
+
+            <!-- Lühikese tuuri kaart -->
+            <div class="tour-card">
+
+                <h3>Lühike tuur (~6 km)</h3>
+
+                <div class="content-with-space">
+
+                    <div class="text-column">
+
+                        <p>
+                             Mõnus jalutuskäik läbi Tartu kesklinna ja mööda Emajõe kallast. Teekonnal saad avastada
+                            Kaarsilla ja Vabadussilla tänavakunstigaleriisid, nautida jõevaateid ning külastada
+                            botaanikaaia ümbrust. Marsruut väldib järske tõuse ja kulgeb peamiselt tasastel kõnniteedel.
+                        </p>
+
+                        <p>
+                            
+                            Ideaalne valik neile, kes soovivad nautida Tartu tänavakunsti rahulikus tempos!
+                            <strong>Täielikult ratastooli- ja lapsevankrisõbralik</strong>
+                            (tasane maapind, head kõnniteed).
+                        </p>
+
+                        <!-- Link lühikese tuuri lehele -->
                         <div>
-                            <button type="button" data-href="short-tour.html" class="btn tour-link">VAATA LÜHIKEST TUURI</button>
+                            <button type="button"
+                                    data-href="short-tour.html"
+                                    class="btn tour-link">
+                                VAATA LÜHIKEST TUURI
+                            </button>
                         </div>
+
                     </div>
+
+                    <!-- Lühikese tuuri foto -->
                     <figure class="tour-image">
-                        <img src="supilinn15.jpg" alt="Supilinn 15 - Sepe and Chazme">
+
+                        <img src="supilinn15.jpg"
+                             alt="Supilinn 15 - Sepe and Chazme">
+
                         <figcaption>
                             Supilinn 15 - Sepe and Chazme<br>
-                            Foto: <a href="https://streetartcities.com/markers/4597" target="_blank">Kadri Lind</a>
+                            Foto:
+                            <a href="https://streetartcities.com/markers/4597"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Kadri Lind
+                            </a>
                         </figcaption>
+
                     </figure>
+
                 </div>
+
             </div>
 
+            <!-- Pika tuuri kaart -->
             <div class="tour-card">
+
                 <h3>Pikk tuur (~10 km)</h3>
+
                 <div class="content-with-space">
+
                     <div class="text-column">
-                        <p>Põhjalikum avastusretk, mis viib kesklinnast kaugemale. Näed suuri seinamaalinguid, põnevaid grafiteid ja peidetud kunstiteoseid ning avastad Tartu omanäolisi linnaosi, näiteks Karlovat ja Supilinna.</p>
-                        
+
+                        <p>
+                            Põhjalikum avastusretk, mis viib kesklinnast kaugemale.
+                            Näed suuri seinamaalinguid, põnevaid grafiteid ja peidetud kunstiteoseid
+                            ning avastad Tartu omanäolisi linnaosi, näiteks Karlovat ja Supilinna.
+                        </p>
+
+                        <!-- Link pika tuuri lehele -->
                         <div>
-                            <button type="button" data-href="long-tour.html" class="btn tour-link">VAATA PIKKA TUURI</button>
+                            <button type="button"
+                                    data-href="long-tour.html"
+                                    class="btn tour-link">
+                                VAATA PIKKA TUURI
+                            </button>
                         </div>
+
                     </div>
+
+                    <!-- Pika tuuri foto -->
                     <figure class="tour-image">
-                        <img src="moonid.jpg" alt="Moonid - Maria Leonidov">
+
+                        <img src="moonid.jpg"
+                             alt="Moonid - Maria Leonidov">
+
                         <figcaption>
                             Moonid - Maria Leonidov<br>
-                            Foto: <a href="https://stock.adobe.com/se/search?filters%5Bcontent_type%3Aphoto%5D=1&filters%5Bcontent_type%3Aillustration%5D=1&filters%5Bcontent_type%3Azip_vector%5D=1&filters%5Bcontent_type%3Avideo%5D=1&filters%5Bcontent_type%3Atemplate%5D=1&filters%5Bcontent_type%3A3d%5D=1&filters%5Bcontent_type%3Aimage%5D=1&k=tartu+&order=relevance&limit=100&search_page=1&search_type=pagination&acp=&aco=tartu+&get_facets=0&asset_id=625348028" target="_blank">Cloudy Design</a>
+                            Foto:
+                            <a href="https://stock.adobe.com/se/search?filters%5Bcontent_type%3Aphoto%5D=1&filters%5Bcontent_type%3Aillustration%5D=1&filters%5Bcontent_type%3Azip_vector%5D=1&filters%5Bcontent_type%3Avideo%5D=1&filters%5Bcontent_type%3Atemplate%5D=1&filters%5Bcontent_type%3A3d%5D=1&filters%5Bcontent_type%3Aimage%5D=1&k=tartu+&order=relevance&limit=100&search_page=1&search_type=pagination&acp=&aco=tartu+&get_facets=0&asset_id=625348028"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Cloudy Design
+                            </a>
                         </figcaption>
+
                     </figure>
+
                 </div>
+
             </div>
+
         </section>
 
+        <!-- Interaktiivne tänavakunsti rakendus -->
         <section class="spray-section">
-            <h2>Proovi ise tänavakunsti!</h2>
-            <p>Vali värv, haara virtuaalne spreipurk ja jäta oma jälg Tartu telliskivimüürile.</p>
 
+            <h2>Proovi ise tänavakunsti!</h2>
+
+            <p>
+                Vali värv, haara virtuaalne spreipurk ja jäta oma jälg
+                Tartu telliskivimüürile.
+            </p>
+
+            <!-- Värvivalik ja juhtnupud -->
             <div class="spray-controls">
-                <div class="color-palette" aria-label="Värvivalik">
-                    <button type="button" class="color-swatch active" data-color="#FCE883" style="background-color: #FCE883;" aria-label="Kollane"></button>
-                    <button type="button" class="color-swatch" data-color="#FF4D6D" style="background-color: #FF4D6D;" aria-label="Roosa"></button>
-                    <button type="button" class="color-swatch" data-color="#4CC9F0" style="background-color: #4CC9F0;" aria-label="Helesinine"></button>
-                    <button type="button" class="color-swatch" data-color="#80ED99" style="background-color: #80ED99;" aria-label="Roheline"></button>
-                    <button type="button" class="color-swatch" data-color="#FF9F1C" style="background-color: #FF9F1C;" aria-label="Oranž"></button>
-                    <button type="button" class="color-swatch" data-color="#FFFFFF" style="background-color: #FFFFFF;" aria-label="Valge"></button>
-                    <button type="button" class="color-swatch" data-color="#111111" style="background-color: #111111;" aria-label="Must"></button>
+
+                <!-- Värvipalett -->
+                <div class="color-palette"
+                    role="group"
+                    aria-label="Värvivalik">
+
+                    <button type="button"
+                            class="color-swatch active"
+                            data-color="#FCE883"
+                            style="background-color: #FCE883;"
+                            aria-label="Kollane"></button>
+
+                    <button type="button"
+                            class="color-swatch"
+                            data-color="#FF4D6D"
+                            style="background-color: #FF4D6D;"
+                            aria-label="Roosa"></button>
+
+                    <button type="button"
+                            class="color-swatch"
+                            data-color="#4CC9F0"
+                            style="background-color: #4CC9F0;"
+                            aria-label="Helesinine"></button>
+
+                    <button type="button"
+                            class="color-swatch"
+                            data-color="#80ED99"
+                            style="background-color: #80ED99;"
+                            aria-label="Roheline"></button>
+
+                    <button type="button"
+                            class="color-swatch"
+                            data-color="#FF9F1C"
+                            style="background-color: #FF9F1C;"
+                            aria-label="Oranž"></button>
+
+                    <button type="button"
+                            class="color-swatch"
+                            data-color="#FFFFFF"
+                            style="background-color: #FFFFFF;"
+                            aria-label="Valge"></button>
+
+                    <button type="button"
+                            class="color-swatch"
+                            data-color="#111111"
+                            style="background-color: #111111;"
+                            aria-label="Must"></button>
+
                 </div>
 
+                <!-- Pihusti suuruse valik -->
                 <label class="spray-size" for="brush-size">
                     Pihusti suurus:
-                    <input type="range" id="brush-size" min="10" max="50" value="25">
+                    <input type="range"
+                           id="brush-size"
+                           min="10"
+                           max="50"
+                           value="25">
                 </label>
 
+                <!-- Rakenduse tegevusnupud -->
                 <div class="spray-actions">
-                    <button type="button" id="clear-wall" class="btn">Puhasta sein</button>
-                    <button type="button" id="save-art" class="btn">Salvesta pilt</button>
+
+                    <button type="button"
+                            id="clear-wall"
+                            class="btn">
+                        Puhasta sein
+                    </button>
+
+                    <button type="button"
+                            id="save-art"
+                            class="btn">
+                        Salvesta pilt
+                    </button>
+
                 </div>
+
             </div>
 
-            <canvas id="spray-canvas"></canvas>
+            <!-- Lõuend, mille peale kasutaja saab joonistada -->
+            <canvas id="spray-canvas">
+                Teie brauser ei toeta canvas elementi.
+            </canvas>
+
         </section>
+
     </main>
 
+    <!-- Jalus -->
     <footer>
         <p>&copy; 2026 Tartu Tänavakunsti Teejuht</p>
     </footer>
 
+    <!-- JavaScripti faili ühendamine -->
     <script src="script.js"></script>
 
 </body>
