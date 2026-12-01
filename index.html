@@ -36,7 +36,7 @@
             border-radius: 8px;
         }
 
-        /* Stiil lingile, et see sobiks tekstiga hästi kokku */
+        /* Stiil nupule, et see sobiks tekstiga hästi kokku */
         .tour-link {
             display: inline-block;
             margin-top: 15px;
@@ -124,14 +124,6 @@
             cursor: crosshair;
             touch-action: none;
             background-color: #6b3428;
-            /* Telliskiviseina muster */
-            background-image:
-                linear-gradient(335deg, rgba(0, 0, 0, 0.22) 23px, transparent 23px),
-                linear-gradient(155deg, rgba(255, 255, 255, 0.05) 23px, transparent 23px),
-                linear-gradient(335deg, rgba(0, 0, 0, 0.22) 23px, transparent 23px),
-                linear-gradient(155deg, rgba(255, 255, 255, 0.05) 23px, transparent 23px);
-            background-size: 58px 58px;
-            background-position: 0px 2px, 4px 35px, 29px 31px, 34px 6px;
             box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.55);
             border: 2px solid rgba(255, 255, 255, 0.15);
         }
@@ -185,7 +177,7 @@
                         <p>Ideaalne valik neile, kes soovivad nautida Tartu tänavakunsti rahulikus tempos! <strong>Täielikult ratastooli- ja lapsevankrisõbralik</strong> (tasane maapind, head kõnniteed).</p>
                         
                         <div>
-                            <button type="button" onclick="location.href='short-tour.html'" class="btn tour-link">Vaata lühikest tuuri</button>
+                            <button type="button" data-href="short-tour.html" class="btn tour-link">Vaata lühikest tuuri</button>
                         </div>
                     </div>
                     <figure class="tour-image">
@@ -204,13 +196,12 @@
                     <div class="text-column">
                         <p>Põhjalikum avastusretk, mis viib kesklinnast kaugemale. Näed suuri seinamaalinguid, põnevaid grafiteid ja peidetud kunstiteoseid ning avastad Tartu omanäolisi linnaosi, näiteks Karlovat ja Supilinna.</p>
                         
-                        <!-- Link on samamoodi tõstetud teksti alla -->
                         <div>
-                            <button type="button" onclick="location.href='long-tour.html'" class="btn tour-link">Vaata pikka tuuri</button>
+                            <button type="button" data-href="long-tour.html" class="btn tour-link">Vaata pikka tuuri</button>
                         </div>
                     </div>
                     <figure class="tour-image">
-                        <img src= "moonid.jpg" alt="Moonid - Maria Leonidov">
+                        <img src="moonid.jpg" alt="Moonid - Maria Leonidov">
                         <figcaption>
                             Moonid - Maria Leonidov<br>
                             Foto: <a href="https://stock.adobe.com/se/search?filters%5Bcontent_type%3Aphoto%5D=1&filters%5Bcontent_type%3Aillustration%5D=1&filters%5Bcontent_type%3Azip_vector%5D=1&filters%5Bcontent_type%3Avideo%5D=1&filters%5Bcontent_type%3Atemplate%5D=1&filters%5Bcontent_type%3A3d%5D=1&filters%5Bcontent_type%3Aimage%5D=1&k=tartu+&order=relevance&limit=100&search_page=1&search_type=pagination&acp=&aco=tartu+&get_facets=0&asset_id=625348028" target="_blank">Cloudy Design</a>
@@ -254,160 +245,7 @@
         <p>&copy; 2026 Tartu Tänavakunsti Teejuht</p>
     </footer>
 
-    <script>
-        const canvas = document.getElementById('spray-canvas');
-        const ctx = canvas.getContext('2d');
-        const swatches = document.querySelectorAll('.color-swatch');
-        const sizeSlider = document.getElementById('brush-size');
-        const clearBtn = document.getElementById('clear-wall');
-        const saveBtn = document.getElementById('save-art');
-
-        let currentColor = '#FCE883';
-        let isSpraying = false;
-        let lastPos = null;
-        let sprayInterval = null;
-
-        // Loome telliskivimustri ka pildi salvestamise jaoks
-        function createBrickPattern() {
-            const tile = document.createElement('canvas');
-            tile.width = 64;
-            tile.height = 36;
-            const tCtx = tile.getContext('2d');
-
-            // Vuugisegu taust
-            tCtx.fillStyle = '#3b2621';
-            tCtx.fillRect(0, 0, 64, 36);
-
-            // Esimene rida telliseid
-            tCtx.fillStyle = '#73372a';
-            tCtx.fillRect(2, 2, 28, 14);
-            tCtx.fillStyle = '#683024';
-            tCtx.fillRect(34, 2, 28, 14);
-
-            // Teine rida nihkega
-            tCtx.fillStyle = '#6b3226';
-            tCtx.fillRect(18, 20, 28, 14);
-            tCtx.fillStyle = '#783a2c';
-            tCtx.fillRect(0, 20, 14, 14);
-            tCtx.fillRect(50, 20, 14, 14);
-
-            // Kerge krohvi-/kivitekstuur
-            for (let i = 0; i < 90; i++) {
-                tCtx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.08)';
-                tCtx.fillRect(Math.random() * 64, Math.random() * 36, 1.5, 1.5);
-            }
-
-            return tile;
-        }
-
-        const brickTile = createBrickPattern();
-        canvas.style.backgroundImage = `url(${brickTile.toDataURL()})`;
-        canvas.style.backgroundSize = '64px 36px';
-
-        function resizeCanvas() {
-            const rect = canvas.getBoundingClientRect();
-            const temp = document.createElement('canvas');
-            temp.width = canvas.width;
-            temp.height = canvas.height;
-            temp.getContext('2d').drawImage(canvas, 0, 0);
-
-            canvas.width = rect.width;
-            canvas.height = rect.height;
-            ctx.drawImage(temp, 0, 0);
-        }
-
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-
-        swatches.forEach(swatch => {
-            swatch.addEventListener('click', () => {
-                swatches.forEach(s => s.classList.remove('active'));
-                swatch.classList.add('active');
-                currentColor = swatch.dataset.color;
-            });
-        });
-
-        function getPos(e) {
-            const rect = canvas.getBoundingClientRect();
-            return {
-                x: e.clientX - rect.left,
-                y: e.clientY - rect.top
-            };
-        }
-
-        function sprayAt(x, y) {
-            const radius = Number(sizeSlider.value);
-            const density = radius * 2.5;
-            ctx.fillStyle = currentColor;
-
-            for (let i = 0; i < density; i++) {
-                const angle = Math.random() * Math.PI * 2;
-                const dist = Math.random() * Math.random() * radius;
-                const px = x + Math.cos(angle) * dist;
-                const py = y + Math.sin(angle) * dist;
-
-                ctx.globalAlpha = 0.25 + Math.random() * 0.45;
-                ctx.fillRect(px, py, 1.8, 1.8);
-            }
-            ctx.globalAlpha = 1;
-        }
-
-        canvas.addEventListener('pointerdown', (e) => {
-            canvas.setPointerCapture(e.pointerId);
-            isSpraying = true;
-            lastPos = getPos(e);
-            sprayAt(lastPos.x, lastPos.y);
-
-            sprayInterval = setInterval(() => {
-                if (isSpraying && lastPos) {
-                    sprayAt(lastPos.x, lastPos.y);
-                }
-            }, 25);
-        });
-
-        canvas.addEventListener('pointermove', (e) => {
-            if (!isSpraying) return;
-            const pos = getPos(e);
-            const dx = pos.x - lastPos.x;
-            const dy = pos.y - lastPos.y;
-            const steps = Math.max(1, Math.floor(Math.hypot(dx, dy) / 4));
-
-            for (let i = 0; i <= steps; i++) {
-                sprayAt(lastPos.x + (dx * i) / steps, lastPos.y + (dy * i) / steps);
-            }
-            lastPos = pos;
-        });
-
-        function stopSpraying() {
-            isSpraying = false;
-            lastPos = null;
-            clearInterval(sprayInterval);
-        }
-
-        canvas.addEventListener('pointerup', stopSpraying);
-        canvas.addEventListener('pointercancel', stopSpraying);
-
-        clearBtn.addEventListener('click', () => {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-        });
-
-        saveBtn.addEventListener('click', () => {
-            const exportCanvas = document.createElement('canvas');
-            exportCanvas.width = canvas.width;
-            exportCanvas.height = canvas.height;
-            const eCtx = exportCanvas.getContext('2d');
-
-            const pattern = eCtx.createPattern(brickTile, 'repeat');
-            eCtx.fillStyle = pattern;
-            eCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
-            eCtx.drawImage(canvas, 0, 0);
-
-            const link = document.createElement('a');
-            link.download = 'tartu-tanavakunst.png';
-            link.href = exportCanvas.toDataURL('image/png');
-            link.click();
-        });
-    </script>
+    <script src="script.js"></script>
 
 </body>
 </html>
