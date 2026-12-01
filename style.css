@@ -67,3 +67,8 @@ body {
 img {
     border: 4px solid #FFC0CB;;
 }
+
+.spray-size {
+    color: #ff69b4; /* hotpink */
+    font-weight: bold;
+}
